@@ -3,6 +3,8 @@
 // React ka useState hook import kar rahe hain
 import { useState } from "react";
 
+import { useRouter } from "next/navigation";
+
 function LoginForm() {
 
   // Email ki value store karne ke liye
@@ -14,21 +16,48 @@ function LoginForm() {
   // Form submission ka message
   const [message, setMessage] = useState("");
 
+  // Successful login ke baad dashboard par navigate karne ke liye.
+const router = useRouter();
+
   // Login form submit hone par function chalega
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+// Login form submit hone par API call hogi.
+const handleSubmit = async (
+  event: React.FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
 
-    // Browser ka default page reload rokna
-    event.preventDefault();
+  setMessage("Logging in...");
 
-    // Email aur password empty hain ya nahi check karna
-    if (!email.trim() || !password.trim()) {
-      setMessage("Please enter email and password.");
+  try {
+    // Backend Login API ko credentials bhejo.
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+    });
+
+    const data = await response.json();
+
+    // API ne error return kiya to message show karo.
+    if (!response.ok) {
+      setMessage(data.message || "Login failed.");
       return;
     }
 
-    // Abhi sirf frontend validation test ho rahi hai
-    setMessage("Login form validation successful!");
-  };
+    // Login successful: protected page par jao.
+    router.replace("/dashboard/protected-demo");
+
+    // Server se latest route data refresh karo.
+    router.refresh();
+  } catch {
+    setMessage("Unable to connect. Please try again.");
+  }
+};
 
   return (
     <div className="w-full max-w-md rounded-xl border bg-white p-8 shadow-sm">
