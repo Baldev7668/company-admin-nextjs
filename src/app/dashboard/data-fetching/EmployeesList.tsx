@@ -12,22 +12,22 @@ type Employee = {
 // API se employees fetch karne wala component
 async function EmployeesList() {
 
-  // API request bhej rahe hain
-  const response = await fetch(
-    "https://jsonplaceholder.typicode.com/users",
-    {
-      // Har request par fresh response lene ke liye
-      cache: "no-store",
-    }
-  );
-
-  // API response successful hai ya nahi check karna
-  if (!response.ok) {
-    throw new Error("Failed to fetch employees");
+// API request bhej rahe hain
+const response = await fetch(
+  "https://jsonplaceholder.typicode.com/users",
+  {
+    // Fresh data fetch karne ke liye
+    cache: "no-store",
   }
+);
 
-  // JSON response ko Employee array mein convert karna
-  const employees: Employee[] = await response.json();
+// API response successful nahi hai toh error throw karo
+if (!response.ok) {
+  throw new Error("Failed to fetch employees");
+}
+
+// Response ko JSON mein convert karo
+const employees: Employee[] = await response.json();
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
