@@ -1,9 +1,10 @@
 
 import { NextResponse } from "next/server";
 import { verifySession } from "@/lib/session";
+import { serverEnv } from "@/lib/env";
 
 // Backend URL environment variable se read karna.
-const API_URL = process.env.API_BASE_URL;
+const API_URL = serverEnv.apiBaseUrl;
 
 // Users list receive karna.
 export async function GET() {

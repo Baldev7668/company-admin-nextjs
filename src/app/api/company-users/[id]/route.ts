@@ -1,9 +1,10 @@
 
 import { NextResponse } from "next/server";
 import { verifySession } from "@/lib/session";
+import { serverEnv } from "@/lib/env";
 
 // Backend API URL.
-const API_URL = process.env.API_BASE_URL;
+const API_URL = serverEnv.apiBaseUrl;
 
 // Dynamic route params ka type.
 type RouteContext = {

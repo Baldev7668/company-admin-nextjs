@@ -4,6 +4,8 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
+import { serverEnv } from "@/lib/env";
+
 // Browser mein session cookie ka naam.
 const COOKIE_NAME = "company_admin_session";
 
@@ -18,14 +20,9 @@ type SessionPayload = {
 };
 
 // Secret sirf server environment se milega.
+// Central environment configuration se secret receive karo.
 function getSecret() {
-  const secret = process.env.SESSION_SECRET;
-
-  if (!secret) {
-    throw new Error("SESSION_SECRET is missing in .env.local");
-  }
-
-  return secret;
+  return serverEnv.sessionSecret;
 }
 
 // Session data ki signature generate karna.
