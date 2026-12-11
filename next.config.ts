@@ -1,18 +1,11 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-//   /* config options here */
-//   turbopack: {
-//     rules: {
-//       "*.css": {
-//         loaders: ["@tailwindcss/turbopack"],
-//         as: "*.css",
-//       },
-//     },
-//   },
-// };
+  // Cache Components feature enable kar rahe hain
+  cacheComponents: true,
 
- // Sirf is host ki images allow kar rahe hain
+  // Images ke liye allowed external host
   images: {
     remotePatterns: [
       {
@@ -23,6 +16,5 @@ const nextConfig: NextConfig = {
     ],
   },
 };
-
 
 export default nextConfig;
