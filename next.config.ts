@@ -1,11 +1,9 @@
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Cache Components feature enable kar rahe hain
   cacheComponents: true,
+  partialPrefetching: true,
 
-  // Images ke liye allowed external host
   images: {
     remotePatterns: [
       {

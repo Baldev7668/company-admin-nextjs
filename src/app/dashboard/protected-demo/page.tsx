@@ -1,18 +1,20 @@
-
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+
 import { verifySession } from "@/lib/session";
 import LogoutButton from "@/components/auth/LogoutButton";
 
-export default async function ProtectedDemoPage() {
-  // Server par current user ka session verify karo.
+// Session verify karne wala component
+async function ProtectedDemoContent() {
+  // Server par current user ka session verify karo
   const session = await verifySession();
 
-  // Session nahi hai ya invalid hai to login page par bhejo.
+  // Session nahi hai ya invalid hai to login page par bhejo
   if (!session) {
     redirect("/login");
   }
 
-  // Valid session hai, tabhi private dashboard show karo.
+  // Valid session hai, tabhi private dashboard show karo
   return (
     <main className="min-h-screen bg-slate-100 p-8">
       <div className="mx-auto max-w-4xl rounded-xl bg-white p-8 shadow-sm">
@@ -45,5 +47,20 @@ export default async function ProtectedDemoPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+// Main page component
+export default function ProtectedDemoPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <p className="text-slate-600">Verifying session...</p>
+        </div>
+      }
+    >
+      <ProtectedDemoContent />
+    </Suspense>
   );
 }

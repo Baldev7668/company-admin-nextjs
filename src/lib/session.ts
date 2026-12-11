@@ -1,4 +1,3 @@
-
 import "server-only";
 
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -6,33 +5,32 @@ import { cookies } from "next/headers";
 
 import { serverEnv } from "@/lib/env";
 
-// Browser mein session cookie ka naam.
+// Browser mein session cookie ka naam
 const COOKIE_NAME = "company_admin_session";
 
-// Demo session 8 ghante tak valid rahega.
+// Demo session 8 ghante tak valid rahega
 const SESSION_DURATION = 60 * 60 * 8;
 
-// Session mein abhi hum user ki basic information rakh rahe hain.
+// Session payload
 type SessionPayload = {
   userId: string;
   email: string;
   expiresAt: number;
 };
 
-// Secret sirf server environment se milega.
-// Central environment configuration se secret receive karo.
+// Secret server environment se milega
 function getSecret() {
   return serverEnv.sessionSecret;
 }
 
-// Session data ki signature generate karna.
+// Session signature generate karna
 function sign(value: string) {
   return createHmac("sha256", getSecret())
     .update(value)
     .digest("base64url");
 }
 
-// Session token ko verify karke user data return karna.
+// Session token verify karna
 function verifyToken(token: string): SessionPayload | null {
   try {
     const [encodedPayload, receivedSignature] = token.split(".");
@@ -41,13 +39,11 @@ function verifyToken(token: string): SessionPayload | null {
       return null;
     }
 
-    // Server apni expected signature generate karega.
     const expectedSignature = sign(encodedPayload);
 
     const receivedBuffer = Buffer.from(receivedSignature);
     const expectedBuffer = Buffer.from(expectedSignature);
 
-    // Dono signatures compare karna.
     if (
       receivedBuffer.length !== expectedBuffer.length ||
       !timingSafeEqual(receivedBuffer, expectedBuffer)
@@ -55,12 +51,10 @@ function verifyToken(token: string): SessionPayload | null {
       return null;
     }
 
-    // Signature sahi hai, ab session data decode karo.
     const payload = JSON.parse(
       Buffer.from(encodedPayload, "base64url").toString("utf8")
     ) as SessionPayload;
 
-    // Expiry check: session expire ho chuka hai to reject karo.
     if (payload.expiresAt < Date.now()) {
       return null;
     }
@@ -71,7 +65,7 @@ function verifyToken(token: string): SessionPayload | null {
   }
 }
 
-// Login successful hone par session create karna.
+// Login successful hone par session create karna
 export async function createSession(user: {
   userId: string;
   email: string;
@@ -84,17 +78,14 @@ export async function createSession(user: {
     expiresAt,
   };
 
-  // User data ko Base64URL mein encode karo.
   const encodedPayload = Buffer.from(
     JSON.stringify(payload)
   ).toString("base64url");
 
-  // Encoded data ke saath server signature attach karo.
   const token = `${encodedPayload}.${sign(encodedPayload)}`;
 
   const cookieStore = await cookies();
 
-  // Browser ko secure cookie set karne ka instruction.
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -104,7 +95,7 @@ export async function createSession(user: {
   });
 }
 
-// Protected page par session verify karna.
+// Protected page par session verify karna
 export async function verifySession() {
   const cookieStore = await cookies();
 
@@ -117,7 +108,7 @@ export async function verifySession() {
   return verifyToken(token);
 }
 
-// Logout par session cookie delete karna.
+// Logout par session cookie delete karna
 export async function deleteSession() {
   const cookieStore = await cookies();
 
