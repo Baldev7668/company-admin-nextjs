@@ -9,7 +9,7 @@ const navigationLinks = [
     icon: "▦",
   },
   {
-    name: "Users",
+    name: "Users Management",
     href: "/dashboard/users",
     icon: "♙",
   },
@@ -17,11 +17,6 @@ const navigationLinks = [
     name: "Documents",
     href: "/dashboard/documents",
     icon: "▤",
-  },
-  {
-    name: "Company Users",
-    href: "/dashboard/company-users",
-    icon: "♧",
   },
 ];
 

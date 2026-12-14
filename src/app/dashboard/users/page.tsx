@@ -1,30 +1,55 @@
 
-import Link from "next/link";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
+
+import { verifySession } from "@/lib/session";
+import UsersManagement from "@/components/users/UsersManagement";
+
+// Server par session check karne wala component.
+async function UsersContent() {
+  await connection();
+  const session = await verifySession();
+
+  // Login nahi hai to Users page access nahi kar sakta.
+  if (!session) {
+    redirect("/login");
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-2">
+
+      <div className="mb-6">
+        <p className="text-sm font-medium text-blue-600">
+          Company Management
+        </p>
+
+        <h1 className="mt-1 text-3xl font-bold text-gray-900">
+          Users Management
+        </h1>
+
+        <p className="mt-2 text-gray-500">
+          Manage employees and their basic information.
+        </p>
+      </div>
+
+      {/* Client component handles CRUD and search. */}
+      <UsersManagement />
+
+    </div>
+  );
+}
 
 export default function UsersPage() {
   return (
-    <div>
-      <h1 className="text-3xl font-bold text-gray-800">
-        Users Management
-      </h1>
-
-      <p className="mt-3 text-gray-600">
-        Manage all company users here.
-      </p>
-
-      <div className="mt-6 flex flex-col gap-3">
-        <Link href="/dashboard/users/101">
-          View User 101
-        </Link>
-
-        <Link href="/dashboard/users/102">
-          View User 102
-        </Link>
-
-        <Link href="/dashboard/users/103">
-          View User 103
-        </Link>
-      </div>
-    </div>
+    <Suspense
+      fallback={
+        <div className="p-8 text-sm text-gray-500">
+          Loading Users Management...
+        </div>
+      }
+    >
+      <UsersContent />
+    </Suspense>
   );
 }
