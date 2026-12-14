@@ -1,7 +1,9 @@
 
 export default function DocumentsPage() {
   return (
-    <main className="min-h-screen bg-gray-100 p-10">
+
+    <div>
+    
       <h1 className="text-3xl font-bold text-gray-800">
         Documents Management
       </h1>
@@ -9,6 +11,7 @@ export default function DocumentsPage() {
       <p className="mt-3 text-gray-600">
         Manage all company documents here.
       </p>
-    </main>
+      
+    </div>
   );
 }

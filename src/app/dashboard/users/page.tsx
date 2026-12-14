@@ -1,8 +1,9 @@
+
 import Link from "next/link";
 
 export default function UsersPage() {
   return (
-    <main className="min-h-screen bg-gray-100 p-10">
+    <div>
       <h1 className="text-3xl font-bold text-gray-800">
         Users Management
       </h1>
@@ -24,6 +25,6 @@ export default function UsersPage() {
           View User 103
         </Link>
       </div>
-    </main>
+    </div>
   );
 }
